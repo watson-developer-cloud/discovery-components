@@ -88,7 +88,7 @@
       "last 1 safari version"
     ]
   },
-  "packageManager": "yarn@4.2.2",
+  "packageManager": "yarn@4.19.0",
   "resolutions": {
     "@types/react@npm:*": "^17",
     "canvas": "^3",
