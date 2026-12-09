@@ -42,7 +42,7 @@
     "classnames": "^2.5.1",
     "debounce": "^2.0.0",
     "debug": "^4.3.4",
-    "dompurify": "^3.0.8",
+    "dompurify": "^3.5.1",
     "entities": "^4.5.0",
     "htmlparser2": "^4.1.0",
     "lodash": "^4.17.21",
