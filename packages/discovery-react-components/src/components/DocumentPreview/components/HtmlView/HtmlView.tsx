@@ -5,6 +5,7 @@ import DOMPurify from 'dompurify';
 import get from 'lodash/get';
 import flatMap from 'lodash/flatMap';
 import { processDoc, ProcessedDoc, ProcessedBbox } from 'utils/document/processDoc';
+import { FORBID_TAGS, FORBID_ATTR, restrictAttributes } from 'utils/document/sanitize';
 import { findMatchingBbox } from 'components/DocumentPreview/utils/box';
 import { findOffsetInDOM, createFieldRects } from 'utils/document/documentUtils';
 import { clearNodeChildren } from 'utils/dom';
@@ -40,7 +41,8 @@ const SANITIZE_CONFIG = {
     // bbox
     'page'
   ],
-  FORBID_TAGS: ['input', 'form', 'a', 'button', 'script', 'style'],
+  FORBID_TAGS,
+  FORBID_ATTR,
   FORBID_CONTENTS: ['script', 'style'],
   KEEP_CONTENT: true,
   WHOLE_DOCUMENT: true
@@ -68,6 +70,7 @@ export const HtmlView = forwardRef<any, Props>(
         if (node.tagName === 'TABLE') {
           node.setAttribute('role', 'presentation');
         }
+        restrictAttributes(node);
       });
 
       return () => {

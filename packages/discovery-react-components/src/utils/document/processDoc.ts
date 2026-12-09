@@ -240,9 +240,7 @@ function setupSectionParser(
               `<article aria-label="${ariaLabel}" aria-describedby="${descriptionId}" data-child-begin="${p.startIndex}">`
             );
             openTagIndices.push(sectionHtml.length - 1);
-            sectionHtml.push(
-              `<p id="${descriptionId}" style="display: none;">${tableDescription}</p>`
-            );
+            sectionHtml.push(`<p id="${descriptionId}" hidden>${tableDescription}</p>`);
           }
 
           sectionHtml.push(openTagToString(tagName, attributes, getChildBeginFromOpenTag(p)));
