@@ -9,6 +9,7 @@ import {
   SetStateAction,
   MouseEvent,
   useEffect,
+  useMemo,
   useRef,
   useState,
   useCallback
@@ -18,6 +19,7 @@ import debounce from 'debounce';
 import { settings } from 'carbon-components';
 import ReactResizeDetector from 'react-resize-detector';
 import { getId } from 'utils/document/idUtils';
+import { FORBID_TAGS, FORBID_ATTR, createPurifier } from 'utils/document/sanitize';
 import { createFieldRects, findOffsetInDOM } from 'utils/document/documentUtils';
 import { clearNodeChildren } from 'utils/dom';
 import elementFromPoint from 'components/CIDocument/utils/elementFromPoint';
@@ -29,6 +31,22 @@ import { TooltipHighlight, calcToolTipContent } from '../../../TooltipHighlight/
 export type OnFieldClickFn = (field: Field) => void;
 
 const baseClassName = `${settings.prefix}--ci-doc-section`;
+
+// Section HTML is untrusted document content (VULN-12995)
+const SANITIZE_CONFIG = {
+  ADD_TAGS: ['bbox'],
+  // `page` is used by bbox; `data-*` attributes (offsets) are allowed by default
+  ADD_ATTR: ['page'],
+  FORBID_TAGS,
+  FORBID_ATTR,
+  FORBID_CONTENTS: ['script', 'style']
+};
+
+// Dedicated DOMPurify instance — hooks here don't affect the global instance; no cleanup needed.
+const purifier = createPurifier();
+function sanitizeSectionHtml(html: string): string {
+  return purifier.sanitize(html, SANITIZE_CONFIG);
+}
 
 interface SectionProps {
   // Section to display in this component
@@ -47,7 +65,7 @@ export const Section: FC<SectionProps> = ({
   facetInfoMap = {},
   overlapMeta = initOverlapMeta()
 }) => {
-  const { html } = section;
+  const html = useMemo(() => sanitizeSectionHtml(section.html), [section.html]);
 
   const [hoveredField, setHoveredField] = useState<HTMLElement | null>(null);
 

@@ -10,7 +10,7 @@ jobs:
     steps:
       # https://github.com/actions/checkout
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           # https://github.com/actions/checkout/issues/217
           fetch-depth: 0
@@ -20,10 +20,10 @@ jobs:
       # https://github.com/actions/checkout/issues/217 pulls all tags (needed for lerna to correctly version)
       - run: git fetch --depth=1 origin +refs/tags/*:refs/tags/*
       # https://github.com/actions/setup-node
-      - name: Setup Node 20
-        uses: actions/setup-node@v2
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: '.nvmrc'
       - name: Install
         run: yarn install --immutable
       - name: Lint
@@ -37,7 +37,7 @@ jobs:
         env:
           DEBUG_PRINT_LIMIT: 50000
       - name: Archive test artifacts
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: cypress

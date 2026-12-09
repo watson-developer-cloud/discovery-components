@@ -1,10 +1,10 @@
-import { useEffect, useState, useRef, useLayoutEffect, forwardRef, HTMLAttributes } from 'react';
+import { useEffect, useState, useRef, forwardRef, HTMLAttributes } from 'react';
 import { settings } from 'carbon-components';
 import { QueryResult, QueryResultPassage, QueryTableResult } from 'ibm-watson/discovery/v2';
-import DOMPurify from 'dompurify';
 import get from 'lodash/get';
 import flatMap from 'lodash/flatMap';
 import { processDoc, ProcessedDoc, ProcessedBbox } from 'utils/document/processDoc';
+import { FORBID_TAGS, FORBID_ATTR, createPurifier } from 'utils/document/sanitize';
 import { findMatchingBbox } from 'components/DocumentPreview/utils/box';
 import { findOffsetInDOM, createFieldRects } from 'utils/document/documentUtils';
 import { clearNodeChildren } from 'utils/dom';
@@ -40,11 +40,22 @@ const SANITIZE_CONFIG = {
     // bbox
     'page'
   ],
-  FORBID_TAGS: ['input', 'form', 'a', 'button', 'script', 'style'],
+  FORBID_TAGS,
+  FORBID_ATTR,
   FORBID_CONTENTS: ['script', 'style'],
   KEEP_CONTENT: true,
   WHOLE_DOCUMENT: true
 };
+
+// Dedicated DOMPurify instance — hooks here don't affect the global instance; no cleanup needed.
+const purifier = createPurifier(node => {
+  if (node.tagName === 'TABLE') {
+    node.setAttribute('role', 'presentation');
+  }
+});
+function sanitizeHtml(html: string): string {
+  return purifier.sanitize(html, SANITIZE_CONFIG);
+}
 
 const baseClassName = `${settings.prefix}--html`;
 
@@ -62,18 +73,6 @@ export const HtmlView = forwardRef<any, Props>(
     const [html, setHtml] = useState<string | null>(null);
     const [processedDoc, setProcessedDoc] = useState<ProcessedDoc | null>(null);
     const [highlightLocations, setHighlightLocations] = useState<Location[]>([]);
-
-    useLayoutEffect(() => {
-      DOMPurify.addHook('afterSanitizeAttributes', function (node) {
-        if (node.tagName === 'TABLE') {
-          node.setAttribute('role', 'presentation');
-        }
-      });
-
-      return () => {
-        DOMPurify.removeHook('afterSanitizeAttributes');
-      };
-    }, []);
 
     useEffect(() => {
       if (document) {
@@ -96,9 +95,9 @@ export const HtmlView = forwardRef<any, Props>(
             // set sanitized HTML (removing scripts, etc)
             // setHtml(`
             //   <style>${processedDoc.styles}</style>
-            //   ${DOMPurify.sanitize(fullHtml, SANITIZE_CONFIG)}
+            //   ${sanitizeHtml(fullHtml)}
             // `);
-            setHtml(DOMPurify.sanitize(fullHtml, SANITIZE_CONFIG));
+            setHtml(sanitizeHtml(fullHtml));
             if (!!setLoading) {
               setLoading(false);
             }
@@ -106,7 +105,7 @@ export const HtmlView = forwardRef<any, Props>(
           process();
         } else {
           // if no highlight, then no need to "process"
-          setHtml(docHtml ? DOMPurify.sanitize(docHtml, SANITIZE_CONFIG) : '');
+          setHtml(docHtml ? sanitizeHtml(docHtml) : '');
           if (!!setLoading) {
             setLoading(false);
           }

@@ -4,6 +4,7 @@ import CIDocument from '../CIDocument';
 import contract from '../__fixtures__/contract.json';
 import invoice from '../__fixtures__/invoice-index_op.json';
 import po from '../__fixtures__/po-index_op.json';
+import xssDemo from '../__fixtures__/xssDemo.json';
 
 const label = 'Document';
 
@@ -74,4 +75,30 @@ export const ParseError = {
   },
 
   name: 'parse error'
+};
+
+/**
+ * VULN-12995 regression guard: document HTML containing a `style` attribute overlay,
+ * external requests, an inline event handler and an image map — all of which are
+ * blocked by the sanitizer introduced in this fix.
+ *
+ * **Expected behaviour (sanitizer active):** only plain paragraphs of text are
+ * visible. Specifically:
+ *  - [1] no red banner overlaying the top of the viewer
+ *  - [2] and [3] no outbound requests to `attacker.invalid` in the Network tab
+ *  - [4] no purple bar at the bottom; no `data-vuln-12995` attribute on `<body>`
+ *  - [5] no image map / click-through link to `attacker.invalid/phish`
+ *  - [6] no `id="clobber"` or `name="clobber"` in the DOM
+ */
+export const SanitizedHtml = {
+  render: () => (
+    <div style={{ overflow: 'hidden' }}>
+      <style>{STYLE}</style>
+      <div className="story">
+        <CIDocument document={xssDemo as unknown as QueryResult} />
+      </div>
+    </div>
+  ),
+
+  name: 'sanitized html (VULN-12995 regression guard)'
 };
