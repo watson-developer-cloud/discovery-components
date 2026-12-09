@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, useLayoutEffect, forwardRef, HTMLAttributes } from 'react';
+import { useEffect, useState, useRef, forwardRef, HTMLAttributes } from 'react';
 import { settings } from 'carbon-components';
 import { QueryResult, QueryResultPassage, QueryTableResult } from 'ibm-watson/discovery/v2';
 import DOMPurify from 'dompurify';
@@ -48,6 +48,21 @@ const SANITIZE_CONFIG = {
   WHOLE_DOCUMENT: true
 };
 
+// Use a dedicated DOMPurify instance so hooks don't interfere with the global instance
+let purifier: ReturnType<typeof DOMPurify> | null = null;
+function sanitizeHtml(html: string): string {
+  if (!purifier) {
+    purifier = DOMPurify(window);
+    purifier.addHook('afterSanitizeAttributes', function (node) {
+      if (node.tagName === 'TABLE') {
+        node.setAttribute('role', 'presentation');
+      }
+      restrictAttributes(node);
+    });
+  }
+  return purifier.sanitize(html, SANITIZE_CONFIG);
+}
+
 const baseClassName = `${settings.prefix}--html`;
 
 export const HtmlView = forwardRef<any, Props>(
@@ -64,19 +79,6 @@ export const HtmlView = forwardRef<any, Props>(
     const [html, setHtml] = useState<string | null>(null);
     const [processedDoc, setProcessedDoc] = useState<ProcessedDoc | null>(null);
     const [highlightLocations, setHighlightLocations] = useState<Location[]>([]);
-
-    useLayoutEffect(() => {
-      DOMPurify.addHook('afterSanitizeAttributes', function (node) {
-        if (node.tagName === 'TABLE') {
-          node.setAttribute('role', 'presentation');
-        }
-        restrictAttributes(node);
-      });
-
-      return () => {
-        DOMPurify.removeHook('afterSanitizeAttributes');
-      };
-    }, []);
 
     useEffect(() => {
       if (document) {
@@ -99,9 +101,9 @@ export const HtmlView = forwardRef<any, Props>(
             // set sanitized HTML (removing scripts, etc)
             // setHtml(`
             //   <style>${processedDoc.styles}</style>
-            //   ${DOMPurify.sanitize(fullHtml, SANITIZE_CONFIG)}
+            //   ${sanitizeHtml(fullHtml)}
             // `);
-            setHtml(DOMPurify.sanitize(fullHtml, SANITIZE_CONFIG));
+            setHtml(sanitizeHtml(fullHtml));
             if (!!setLoading) {
               setLoading(false);
             }
@@ -109,7 +111,7 @@ export const HtmlView = forwardRef<any, Props>(
           process();
         } else {
           // if no highlight, then no need to "process"
-          setHtml(docHtml ? DOMPurify.sanitize(docHtml, SANITIZE_CONFIG) : '');
+          setHtml(docHtml ? sanitizeHtml(docHtml) : '');
           if (!!setLoading) {
             setLoading(false);
           }
