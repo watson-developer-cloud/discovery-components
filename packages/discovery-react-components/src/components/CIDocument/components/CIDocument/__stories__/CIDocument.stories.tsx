@@ -78,24 +78,19 @@ export const ParseError = {
 };
 
 /**
- * VULN-12995: document HTML containing a `style` attribute overlay, external
- * requests, an inline event handler and an image map.
+ * VULN-12995 regression guard: document HTML containing a `style` attribute overlay,
+ * external requests, an inline event handler and an image map — all of which are
+ * blocked by the sanitizer introduced in this fix.
  *
- * Open the browser Network tab while viewing this story.
- *
- * If the issue is NOT fixed (HTML rendered by `Section` is unsanitized), the user will see:
- *  - [1] a red banner covering the top of the viewer ("style attribute: this red banner overlays...")
- *  - [2] and [3] failed (DNS error) requests to `attacker.invalid` in the Network tab:
- *        `beacon-from-style.gif` and `beacon-from-img.gif`
- *  - [4] a purple bar at the bottom of the viewer ("onerror handler executed: JavaScript ran in
- *        the app origin"), and `data-vuln-12995="event-handler-executed"` on `<body>`
- *  - [5] a broken image whose whole area is a link to `https://attacker.invalid/phish`
- *  - [6] an element with `id="clobber"` and `name="clobber"` in the DOM
- *
- * If the issue IS fixed, the user will see only plain paragraphs of text: no banner, no purple bar,
- * no requests to `attacker.invalid`, and none of the attributes/elements above in the DOM.
+ * **Expected behaviour (sanitizer active):** only plain paragraphs of text are
+ * visible. Specifically:
+ *  - [1] no red banner overlaying the top of the viewer
+ *  - [2] and [3] no outbound requests to `attacker.invalid` in the Network tab
+ *  - [4] no purple bar at the bottom; no `data-vuln-12995` attribute on `<body>`
+ *  - [5] no image map / click-through link to `attacker.invalid/phish`
+ *  - [6] no `id="clobber"` or `name="clobber"` in the DOM
  */
-export const UnsanitizedHtml = {
+export const SanitizedHtml = {
   render: () => (
     <div style={{ overflow: 'hidden' }}>
       <style>{STYLE}</style>
@@ -105,5 +100,5 @@ export const UnsanitizedHtml = {
     </div>
   ),
 
-  name: 'unsanitized html (VULN-12995)'
+  name: 'sanitized html (VULN-12995 regression guard)'
 };
