@@ -16,11 +16,10 @@ import {
 } from 'react';
 import cx from 'classnames';
 import debounce from 'debounce';
-import DOMPurify from 'dompurify';
 import { settings } from 'carbon-components';
 import ReactResizeDetector from 'react-resize-detector';
 import { getId } from 'utils/document/idUtils';
-import { FORBID_TAGS, FORBID_ATTR, restrictAttributes } from 'utils/document/sanitize';
+import { FORBID_TAGS, FORBID_ATTR, createPurifier } from 'utils/document/sanitize';
 import { createFieldRects, findOffsetInDOM } from 'utils/document/documentUtils';
 import { clearNodeChildren } from 'utils/dom';
 import elementFromPoint from 'components/CIDocument/utils/elementFromPoint';
@@ -43,13 +42,9 @@ const SANITIZE_CONFIG = {
   FORBID_CONTENTS: ['script', 'style']
 };
 
-// Use a dedicated DOMPurify instance so hooks don't interfere with the global instance
-let purifier: ReturnType<typeof DOMPurify> | null = null;
+// Dedicated DOMPurify instance — hooks here don't affect the global instance; no cleanup needed.
+const purifier = createPurifier();
 function sanitizeSectionHtml(html: string): string {
-  if (!purifier) {
-    purifier = DOMPurify(window);
-    purifier.addHook('afterSanitizeAttributes', restrictAttributes);
-  }
   return purifier.sanitize(html, SANITIZE_CONFIG);
 }
 

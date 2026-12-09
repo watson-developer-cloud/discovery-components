@@ -1,11 +1,10 @@
 import { useEffect, useState, useRef, forwardRef, HTMLAttributes } from 'react';
 import { settings } from 'carbon-components';
 import { QueryResult, QueryResultPassage, QueryTableResult } from 'ibm-watson/discovery/v2';
-import DOMPurify from 'dompurify';
 import get from 'lodash/get';
 import flatMap from 'lodash/flatMap';
 import { processDoc, ProcessedDoc, ProcessedBbox } from 'utils/document/processDoc';
-import { FORBID_TAGS, FORBID_ATTR, restrictAttributes } from 'utils/document/sanitize';
+import { FORBID_TAGS, FORBID_ATTR, createPurifier } from 'utils/document/sanitize';
 import { findMatchingBbox } from 'components/DocumentPreview/utils/box';
 import { findOffsetInDOM, createFieldRects } from 'utils/document/documentUtils';
 import { clearNodeChildren } from 'utils/dom';
@@ -48,18 +47,13 @@ const SANITIZE_CONFIG = {
   WHOLE_DOCUMENT: true
 };
 
-// Use a dedicated DOMPurify instance so hooks don't interfere with the global instance
-let purifier: ReturnType<typeof DOMPurify> | null = null;
-function sanitizeHtml(html: string): string {
-  if (!purifier) {
-    purifier = DOMPurify(window);
-    purifier.addHook('afterSanitizeAttributes', function (node) {
-      if (node.tagName === 'TABLE') {
-        node.setAttribute('role', 'presentation');
-      }
-      restrictAttributes(node);
-    });
+// Dedicated DOMPurify instance — hooks here don't affect the global instance; no cleanup needed.
+const purifier = createPurifier(node => {
+  if (node.tagName === 'TABLE') {
+    node.setAttribute('role', 'presentation');
   }
+});
+function sanitizeHtml(html: string): string {
   return purifier.sanitize(html, SANITIZE_CONFIG);
 }
 
