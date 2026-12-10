@@ -12,6 +12,12 @@ jobs:
     if: "!contains(github.event.head_commit.message, 'ci skip')"
     name: build
     runs-on: ubuntu-22.04
+    permissions:
+      # lets `lerna publish` request a GitHub OIDC token and exchange it for a short-lived npm
+      # publish token (npm trusted publishing). Also enables provenance attestations.
+      # https://lerna.js.org/docs/recipes/oidc-trusted-publishing
+      id-token: write
+      contents: read
     steps:
       # https://github.com/actions/checkout
       - name: Checkout
