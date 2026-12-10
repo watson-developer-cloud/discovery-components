@@ -142,6 +142,12 @@ describe('processDoc', () => {
 });
 
 describe('processDoc', () => {
+  it('handles a document without html', async () => {
+    const doc = await processDoc({}, { sections: true, bbox: true });
+    expect(doc.sections).toEqual([]);
+    expect(doc.bboxes).toEqual([]);
+  });
+
   it('stores original un-encoded text in attribute', async () => {
     const html = `<html>
       <body>
