@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [7.0.1](https://github.com/watson-developer-cloud/discovery-components/compare/v7.0.0...v7.0.1) (2026-12-10)
+
+### Bug Fixes
+
+* add null check if `html` field isn't defined ([#586](https://github.com/watson-developer-cloud/discovery-components/issues/586)) ([c5b4a6a](https://github.com/watson-developer-cloud/discovery-components/commit/c5b4a6a33ae425c1f0a116629346c7d482a4e4e2))
+
+
 # [7.0.0](https://github.com/watson-developer-cloud/discovery-components/compare/v6.0.2...v7.0.0) (2026-12-10)
 
 
