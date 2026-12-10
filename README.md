@@ -51,6 +51,7 @@ First, you will need to customize and improve your document retrieval project on
 - [git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 - [nvm](https://github.com/nvm-sh/nvm#installation-and-update)
   - Set Node version `nvm use` (uses value defined in `.nvmrc` file)
+  - Lerna 10 supports Node `^22.22.2 || ^24.15.0 || ^26.0.0`. If `nvm use` selects an older Node 22 release, run `nvm install 22` to get the latest.
 - [yarn](https://yarnpkg.com/getting-started/install) or [npm](https://www.npmjs.com/get-npm)
 - On MacOS, install any waiting OS Software Updates and install Xcode Command Line Tools by running `xcode-select --install` in terminal.
 

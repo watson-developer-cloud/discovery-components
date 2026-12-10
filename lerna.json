@@ -8,6 +8,7 @@
       "allowBranch": ["master"]
     },
     "version": {
+      "ciBehindBehavior": "skip",
       "message": "chore: publish %s [ci skip]",
       "ignoreChanges": ["examples/**"]
     }
