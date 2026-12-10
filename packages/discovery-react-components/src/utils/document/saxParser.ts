@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-use-before-define */
-import { Parser as _Parser, EVENTS } from 'htmlparser2';
+import { Parser as _Parser } from 'htmlparser2';
 
 /**
  * SAX-style Parser
@@ -13,6 +13,22 @@ export type Parser = _Parser;
 export interface Attributes {
   [s: string]: string;
 }
+
+// htmlparser2 events forwarded to the current state's handlers
+const EVENTS = [
+  'attribute',
+  'cdatastart',
+  'cdataend',
+  'text',
+  'processinginstruction',
+  'comment',
+  'commentend',
+  'closetag',
+  'opentag',
+  'opentagname',
+  'error',
+  'end'
+];
 
 export type StateItem = Record<string, (...args: any[]) => void>;
 
@@ -37,7 +53,7 @@ export class SaxParser {
 
     // create a handler function which responds to all events, forwarding them
     // to our `onEvent` handler
-    const handler = Object.keys(EVENTS).reduce((handler: any, evt: string): any => {
+    const handler = EVENTS.reduce((handler: any, evt: string): any => {
       const fnName = `on${evt}`;
       handler[fnName] = this.onEvent.bind(this, fnName);
       return handler;

@@ -44,7 +44,7 @@
     "debug": "^4.3.4",
     "dompurify": "^3.5.1",
     "entities": "^4.5.0",
-    "htmlparser2": "^4.1.0",
+    "htmlparser2": "^10.1.0",
     "lodash": "^4.17.21",
     "mustache": "^4.2.0",
     "pdfjs-dist": "4.5.136",

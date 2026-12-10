@@ -37,7 +37,7 @@
     "@types/seedrandom": "^3.0.8",
     "@types/testing-library__cypress": "^5.0.13",
     "axios": "^1.6.5",
-    "doctoc": "^2.2.1",
+    "doctoc": "^2.5.0",
     "eslint": "^8.56.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-config-react-app": "^7.0.1",
