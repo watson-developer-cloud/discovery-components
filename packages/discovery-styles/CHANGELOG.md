@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [7.0.0](https://github.com/watson-developer-cloud/discovery-components/compare/v6.0.2...v7.0.0) (2026-12-10)
+
+**Note:** Version bump only for package @ibm-watson/discovery-styles
+
+
+
+
+
 # [6.0.0](https://github.com/watson-developer-cloud/discovery-components/compare/v5.0.4...v6.0.0) (2024-08-08)
 
 

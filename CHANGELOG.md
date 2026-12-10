@@ -3,6 +3,43 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [7.0.0](https://github.com/watson-developer-cloud/discovery-components/compare/v6.0.2...v7.0.0) (2026-12-10)
+
+
+### Bug Fixes
+
+* harden CSS sanitization ([#583](https://github.com/watson-developer-cloud/discovery-components/issues/583)) ([91d7a85](https://github.com/watson-developer-cloud/discovery-components/commit/91d7a854a7891f7100dfba3438894ecfff719883))
+* upgrade to htmlparser2 v10 ([#584](https://github.com/watson-developer-cloud/discovery-components/issues/584)) ([cdbf6e7](https://github.com/watson-developer-cloud/discovery-components/commit/cdbf6e7d373aa7ddd4e42a52f2570cd39ebc9c97))
+
+
+### BREAKING CHANGES
+
+* Changes rendering of HTML files, removing some/all styling.
+
+* build: fix GH build
+
+* chore: ignore yarn releases
+
+* chore: upgrade yarn
+
+* ci: update Node.js in GH action
+
+* fix: use dedicate DOMPurify instance instead of mutating global one
+
+* fix: forbid add'l tags which can load external resources
+
+* fix: upgrade DOMPurify
+
+* ci: update GH action
+
+* refactor: remove duplication
+
+* test: update story
+
+
+
+
+
 ## [6.0.2](https://github.com/watson-developer-cloud/discovery-components/compare/v6.0.1...v6.0.2) (2024-08-13)
 
 
