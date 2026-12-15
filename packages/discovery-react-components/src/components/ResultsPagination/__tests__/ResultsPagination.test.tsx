@@ -11,9 +11,8 @@ import { wrapWithContext } from 'utils/testingUtils';
 import { type Mock } from 'vitest';
 
 interface Setup extends RenderResult {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  performSearchMock: Mock<any, any>;
-  setSearchParametersMock: Mock<any>;
+  performSearchMock: Mock;
+  setSearchParametersMock: Mock;
   onChangeMock: Mock;
   pageSizeSelect: HTMLElement;
   nextButton: HTMLElement;

@@ -1,3 +1,5 @@
+import { DocumentProvider, DocumentProviderProps } from '@ibm-watson/discovery-react-components';
+
 /**
  * This is an example implementation of the `DocumentProvider` interface. This will return the PDF
  * contents for the "Art Effects" doc.
@@ -8,13 +10,13 @@
  * "View passage in document" (or similar) to open the document view, you will see the PDF
  * itself rendered, instead of HTML or text.
  */
-export class ExampleDocumentProvider {
+export class ExampleDocumentProvider implements DocumentProvider {
   async provides(document: DocumentProviderProps) {
-    return document.extracted_metadata.filename === 'Art Effects.pdf';
+    return document.extracted_metadata?.filename === 'Art Effects.pdf';
   }
 
   async get(document: DocumentProviderProps) {
-    if (document.extracted_metadata.filename === 'Art Effects.pdf') {
+    if (document.extracted_metadata?.filename === 'Art Effects.pdf') {
       const res = await fetch('http://localhost:3000/documents/Art Effects.pdf');
       return await res.arrayBuffer();
     }

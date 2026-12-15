@@ -12,10 +12,8 @@ import { facetsQueryResponse } from 'components/SearchFacets/__fixtures__/facets
 
 interface Setup {
   context: Partial<SearchContextIFC>;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  fetchAggregationsMock: Mock<any, any>;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  performSearchMock: Mock<any, any>;
+  fetchAggregationsMock: Mock;
+  performSearchMock: Mock;
   searchFacetsComponent: RenderResult;
 }
 

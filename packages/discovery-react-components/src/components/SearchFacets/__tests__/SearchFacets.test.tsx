@@ -23,16 +23,14 @@ interface Props {
   globalAggregationsResponseStoreOverrides?: GlobalAggregationsResponseStore;
   componentSettingsAggregations?: DiscoveryV2.ComponentSettingsAggregation[];
   collectionIds?: string[];
-  fetchAggregationsMock?: Mock<any, any>;
+  fetchAggregationsMock?: Mock;
   serverErrorMessage?: React.ReactNode;
 }
 
 interface Setup {
   context: Partial<SearchContextIFC>;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  fetchAggregationsMock: Mock<any, any>;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  performSearchMock: Mock<any, any>;
+  fetchAggregationsMock: Mock;
+  performSearchMock: Mock;
   onChangeMock: Mock;
   searchFacetsComponent: RenderResult;
 }

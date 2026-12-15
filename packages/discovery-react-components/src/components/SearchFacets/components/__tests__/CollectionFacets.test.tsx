@@ -6,8 +6,7 @@ import SearchFacets from 'components/SearchFacets/SearchFacets';
 import collectionsResponse from 'components/SearchFacets/__fixtures__/collectionsResponse';
 
 interface Setup {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  performSearchMock: Mock<any, any>;
+  performSearchMock: Mock;
   collectionFacetsComponent: RenderResult;
 }
 

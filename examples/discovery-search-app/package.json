@@ -49,6 +49,7 @@
     "cypress": "^13.6.3",
     "react-scripts": "^5.0.1",
     "start-server-and-test": "^2.0.3",
-    "vitest": "^1.2.2"
+    "vite": "~8.4.2",
+    "vitest": "^5.1.2"
   }
 }

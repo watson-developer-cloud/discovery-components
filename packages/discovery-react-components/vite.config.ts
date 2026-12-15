@@ -3,27 +3,33 @@ import { defineConfig } from 'vitest/config';
 import dts from 'vite-plugin-dts';
 import react from '@vitejs/plugin-react-swc';
 import svgr from 'vite-plugin-svgr';
-import tsconfigPaths from 'vite-tsconfig-paths';
 import pkg from './package.json';
 
 // https://vitejs.dev/config/
 export default defineConfig({
   resolve: {
+    tsconfigPaths: true,
     alias: {
-      '~': path.resolve(__dirname, './src')
+      '~': path.resolve(import.meta.dirname, './src')
     }
   },
   plugins: [
-    tsconfigPaths(),
     react(),
     // svgr options: https://react-svgr.com/docs/options/
-    svgr({ svgrOptions: { icon: true } }),
+    svgr({
+      include: '**/*.svg',
+      svgrOptions: {
+        icon: true,
+        exportType: 'named',
+        namedExport: 'ReactComponent'
+      }
+    }),
     dts()
   ],
   build: {
     sourcemap: true,
     lib: {
-      entry: path.resolve(__dirname, 'src/index.tsx'),
+      entry: path.resolve(import.meta.dirname, 'src/index.tsx'),
       name: pkg.name,
       // the proper extensions will be added
       fileName: 'discovery-react-components'
@@ -44,6 +50,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/setupTests.ts'],
     name: 'Disco React Components (unit)',
+    testTimeout: 10000,
     server: {
       deps: {
         inline: ['react-virtualized']

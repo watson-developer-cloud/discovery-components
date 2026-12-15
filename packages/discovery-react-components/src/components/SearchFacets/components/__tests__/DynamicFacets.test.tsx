@@ -11,8 +11,7 @@ import SearchFacets from 'components/SearchFacets/SearchFacets';
 import { weirdFacetsQueryResponse } from 'components/SearchFacets/__fixtures__/facetsQueryResponse';
 
 interface Setup {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  performSearchMock: Mock<any, any>;
+  performSearchMock: Mock;
   onChangeMock: Mock;
   searchFacetsComponent: RenderResult;
 }
