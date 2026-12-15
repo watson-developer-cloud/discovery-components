@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { type Mock } from 'vitest';
 import { render, RenderResult, fireEvent, wait } from '@testing-library/react';
 import { QueryAggregationQueryTermAggregation } from 'ibm-watson/discovery/v2';
 import { wrapWithContext } from 'utils/testingUtils';
@@ -22,17 +23,17 @@ interface Props {
   globalAggregationsResponseStoreOverrides?: GlobalAggregationsResponseStore;
   componentSettingsAggregations?: DiscoveryV2.ComponentSettingsAggregation[];
   collectionIds?: string[];
-  fetchAggregationsMock?: jest.Mock<any, any>;
+  fetchAggregationsMock?: Mock<any, any>;
   serverErrorMessage?: React.ReactNode;
 }
 
 interface Setup {
   context: Partial<SearchContextIFC>;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  fetchAggregationsMock: jest.Mock<any, any>;
+  fetchAggregationsMock: Mock<any, any>;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  performSearchMock: jest.Mock<any, any>;
-  onChangeMock: jest.Mock;
+  performSearchMock: Mock<any, any>;
+  onChangeMock: Mock;
   searchFacetsComponent: RenderResult;
 }
 
@@ -46,9 +47,9 @@ const setup = ({
   fetchAggregationsMock,
   serverErrorMessage
 }: Props = {}): Setup => {
-  fetchAggregationsMock = fetchAggregationsMock || jest.fn();
-  const performSearchMock = jest.fn();
-  const onChangeMock = jest.fn();
+  fetchAggregationsMock = fetchAggregationsMock || vi.fn();
+  const performSearchMock = vi.fn();
+  const onChangeMock = vi.fn();
 
   const context: Partial<SearchContextIFC> = {
     globalAggregationsResponseStore: {
@@ -127,7 +128,7 @@ describe('SearchFacetsComponent', () => {
         isError: true
       };
       const { searchFacetsComponent } = setup({
-        fetchAggregationsMock: jest.fn().mockImplementationOnce(() => {
+        fetchAggregationsMock: vi.fn().mockImplementationOnce(() => {
           const httpError: any = new Error('500 Server Error');
           httpError.status = httpError.statusCode = 500;
           throw httpError;
@@ -146,7 +147,7 @@ describe('SearchFacetsComponent', () => {
         isError: true
       };
       const { searchFacetsComponent } = setup({
-        fetchAggregationsMock: jest.fn().mockImplementationOnce(() => {
+        fetchAggregationsMock: vi.fn().mockImplementationOnce(() => {
           const httpError: any = new Error('500 Server Error');
           httpError.status = httpError.statusCode = 500;
           throw httpError;
@@ -165,7 +166,7 @@ describe('SearchFacetsComponent', () => {
         isError: true
       };
       const { searchFacetsComponent } = setup({
-        fetchAggregationsMock: jest.fn().mockImplementationOnce(() => {
+        fetchAggregationsMock: vi.fn().mockImplementationOnce(() => {
           const httpError: any = new Error('500 Server Error');
           httpError.status = httpError.statusCode = 500;
           throw httpError;

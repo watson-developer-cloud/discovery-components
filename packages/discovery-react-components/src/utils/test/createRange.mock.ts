@@ -1,4 +1,4 @@
-document.createRange = jest.fn().mockImplementation(
+document.createRange = vi.fn().mockImplementation(
   (): Range =>
     ({
       setStart: () => {},

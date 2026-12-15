@@ -6,8 +6,8 @@ import { FilterGroup } from '../types';
 
 describe('<FilterPanel />', () => {
   let getByLabelText: BoundFunction<GetByText>, getByText: BoundFunction<GetByText>;
-  const onFilterChangeSpy = jest.fn();
-  const onFilterClearSpy = jest.fn();
+  const onFilterChangeSpy = vi.fn();
+  const onFilterClearSpy = vi.fn();
 
   beforeEach(() => {
     ({ getByLabelText, getByText } = render(

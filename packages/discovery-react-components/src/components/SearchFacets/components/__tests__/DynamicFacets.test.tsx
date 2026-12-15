@@ -1,3 +1,4 @@
+import { type Mock } from 'vitest';
 import { screen, render, fireEvent, RenderResult } from '@testing-library/react';
 import { wrapWithContext } from 'utils/testingUtils';
 import {
@@ -11,8 +12,8 @@ import { weirdFacetsQueryResponse } from 'components/SearchFacets/__fixtures__/f
 
 interface Setup {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  performSearchMock: jest.Mock<any, any>;
-  onChangeMock: jest.Mock;
+  performSearchMock: Mock<any, any>;
+  onChangeMock: Mock;
   searchFacetsComponent: RenderResult;
 }
 
@@ -28,8 +29,8 @@ const defaultSetupConfig: SetupConfig = {
 
 const setup = (setupConfig: Partial<SetupConfig> = {}): Setup => {
   const mergedSetupConfig = { ...defaultSetupConfig, ...setupConfig };
-  const performSearchMock = jest.fn();
-  const onChangeMock = jest.fn();
+  const performSearchMock = vi.fn();
+  const onChangeMock = vi.fn();
   const context: Partial<SearchContextIFC> = {
     globalAggregationsResponseStore: {
       ...globalAggregationsResponseStoreDefaults,

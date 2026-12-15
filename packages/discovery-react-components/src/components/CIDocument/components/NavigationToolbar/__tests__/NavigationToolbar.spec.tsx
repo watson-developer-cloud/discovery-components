@@ -8,7 +8,7 @@ describe('<NavigationToolbar />', () => {
   });
 
   it('calls the change function on clicks of the previous button', () => {
-    const onChangeSpy = jest.fn();
+    const onChangeSpy = vi.fn();
     const { getByTitle } = render(<NavigationToolbar index={1} max={50} onChange={onChangeSpy} />);
 
     expect(onChangeSpy).not.toHaveBeenCalled();
@@ -20,7 +20,7 @@ describe('<NavigationToolbar />', () => {
   });
 
   it('calls the change function on clicks of the next button', () => {
-    const onChangeSpy = jest.fn();
+    const onChangeSpy = vi.fn();
     const { getByTitle } = render(<NavigationToolbar index={1} max={50} onChange={onChangeSpy} />);
 
     expect(onChangeSpy).not.toHaveBeenCalled();

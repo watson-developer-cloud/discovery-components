@@ -1,3 +1,4 @@
+import { type Mock } from 'vitest';
 import { render, fireEvent, RenderResult } from '@testing-library/react';
 import {
   SearchContextIFC,
@@ -19,8 +20,8 @@ import { DisplaySettingsParams } from '../utils/getDisplaySettings';
 
 interface Setup {
   searchResults: RenderResult;
-  setSearchParametersMock: jest.Mock;
-  fetchDocumentsMock: jest.Mock;
+  setSearchParametersMock: Mock;
+  fetchDocumentsMock: Mock;
 }
 
 function setup(
@@ -41,7 +42,7 @@ function setup(
   },
   componentProps: Partial<SearchResultsProps> = {}
 ): Setup {
-  const api = { setSearchParameters: jest.fn(), fetchDocuments: jest.fn() };
+  const api = { setSearchParameters: vi.fn(), fetchDocuments: vi.fn() };
   let context: Partial<SearchContextIFC> = {
     searchResponseStore: {
       ...searchResponseStoreDefaults,
@@ -71,8 +72,8 @@ function setup(
 }
 
 describe('<SearchResults />', () => {
-  let setSearchParametersMock: jest.Mock;
-  let fetchDocumentsMock: jest.Mock;
+  let setSearchParametersMock: Mock;
+  let fetchDocumentsMock: Mock;
   let searchResults: RenderResult;
   let queryResults: QueryResult[] | undefined;
   let tableResults: QueryTableResult[] | undefined;
@@ -495,7 +496,7 @@ describe('<SearchResults />', () => {
               }
             };
 
-            const mockFetchDocuments = jest.fn();
+            const mockFetchDocuments = vi.fn();
             const api = {
               fetchDocuments: mockFetchDocuments
             };

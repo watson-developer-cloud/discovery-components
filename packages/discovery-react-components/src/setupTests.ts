@@ -1,5 +1,5 @@
 /**
- * Set up `jest` when run from `react-scripts`
+ * Set up `vitest`
  */
 
 import '@testing-library/jest-dom/extend-expect';
@@ -9,7 +9,7 @@ import setPdfJsGlobalWorkerOptions from 'utils/setPdfJsGlobalWorkerOptions';
 
 // Set pdf.js worker for all tests
 setPdfJsGlobalWorkerOptions({ workerSrc: './pdf.worker.min.mjs' });
-Element.prototype.scrollIntoView = jest.fn();
+Element.prototype.scrollIntoView = vi.fn();
 
 const originalConsoleError = global.console.error;
 beforeAll(() => {

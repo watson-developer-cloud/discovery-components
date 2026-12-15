@@ -3,8 +3,8 @@ import { deprecateReturnFields } from '../deprecation';
 describe('deprecation', () => {
   const originalWarn = console.warn;
   beforeEach(() => {
-    console.warn = jest.fn();
-    jest.resetAllMocks();
+    console.warn = vi.fn();
+    vi.resetAllMocks();
   });
   afterEach(() => {
     console.warn = originalWarn;

@@ -10,10 +10,10 @@ import { SpellingSuggestion } from '../SpellingSuggestion';
 describe('SpellingSuggestion', () => {
   describe('When spelling suggestions enabled', () => {
     let renderResult: RenderResult;
-    const performSearchMock = jest.fn();
-    const onChangeMock = jest.fn();
-    const setSearchParametersMock = jest.fn();
-    const fetchAutocompletionsMock = jest.fn();
+    const performSearchMock = vi.fn();
+    const onChangeMock = vi.fn();
+    const setSearchParametersMock = vi.fn();
+    const fetchAutocompletionsMock = vi.fn();
 
     const context: Partial<SearchContextIFC> = {
       searchResponseStore: {

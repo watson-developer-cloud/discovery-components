@@ -1,3 +1,4 @@
+import { type Mock } from 'vitest';
 import { render, fireEvent, RenderResult, waitFor, within } from '@testing-library/react';
 import DiscoveryV2 from 'ibm-watson/discovery/v2';
 import { wrapWithContext } from 'utils/testingUtils';
@@ -16,8 +17,8 @@ import {
 
 interface Setup {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  performSearchMock: jest.Mock<any, any>;
-  onChangeMock: jest.Mock;
+  performSearchMock: Mock<any, any>;
+  onChangeMock: Mock;
   fieldFacetsComponent: RenderResult;
 }
 
@@ -62,8 +63,8 @@ const updateSelectionSettings = (
 
 const setup = (setupConfig: Partial<SetupConfig> = {}): Setup => {
   const mergedSetupConfig = { ...defaultSetupConfig, ...setupConfig };
-  const performSearchMock = jest.fn();
-  const onChangeMock = jest.fn();
+  const performSearchMock = vi.fn();
+  const onChangeMock = vi.fn();
   const context: Partial<SearchContextIFC> = {
     globalAggregationsResponseStore: {
       ...globalAggregationsResponseStoreDefaults,
