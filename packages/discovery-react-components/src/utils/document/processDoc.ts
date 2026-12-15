@@ -130,7 +130,7 @@ export async function processDoc(
   // setup initial parsing handling
   setupDocParser(parser, doc, options);
 
-  // htmlparser2 v10 throws on `undefined`; documents without `html` (e.g. PDFs) are valid
+  // htmlparser2 throws on `undefined`; documents without `html` (e.g. PDFs) are valid
   const htmlContent = (Array.isArray(html) ? html[0] : html) ?? '';
 
   // kick off parsing
