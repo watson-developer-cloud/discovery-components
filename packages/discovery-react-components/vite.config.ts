@@ -17,6 +17,8 @@ function esmExternalRequire(externals: string[]): Plugin {
   return {
     name: 'esm-external-require',
     enforce: 'pre',
+    // Only for library builds; in dev/test (vitest) deps must resolve normally.
+    apply: 'build',
     // Also owns externalization (instead of `rollupOptions.external`), since a top-level
     // external takes priority and would leave `require()` calls untouched.
     resolveId(source, _importer, options) {
