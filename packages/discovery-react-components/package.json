@@ -18,11 +18,11 @@
   "scripts": {
     "prepack": "yarn run build",
     "prepublish": "yarn run build",
-    "test": "cross-env SKIP_PREFLIGHT_CHECK=true react-scripts test --env ./src/fixedJSDOMEnvironment.js",
+    "test": "vitest",
     "test:ci": "yarn run test --runInBand",
     "test:coverage": "yarn run test --coverage",
     "test:watch": "yarn run test --watch",
-    "test:debug": "cross-env SKIP_PREFLIGHT_CHECK=true react-scripts --inspect-brk test --env ./src/fixedJSDOMEnvironment.js --runInBand --no-cache",
+    "test:debug": "vitest --inspect-brk",
     "circular": "madge --circular src/*",
     "build": "tsc && vite build",
     "build:app": "yarn run storybook:build --quiet",
@@ -85,6 +85,7 @@
     "vite-plugin-node-polyfills": "^0.19.0",
     "vite-plugin-svgr": "^3.3.0",
     "vite-tsconfig-paths": "^4.3.1",
+    "vitest": "^1.2.2",
     "web-streams-polyfill": "^3.3.2"
   },
   "peerDependencies": {
@@ -95,21 +96,5 @@
     "ibm-watson": "^8",
     "react": ">= 16.8.0 < 19",
     "react-dom": ">= 16.8.0 < 19"
-  },
-  "jest": {
-    "resetMocks": false,
-    "displayName": "Disco React Components (unit)",
-    "transformIgnorePatterns": [
-      "/!node_modules\\/react-virtualized/"
-    ],
-    "collectCoverageFrom": [
-      "src/**/*.{ts,tsx,js,jsx}",
-      "!src/**/messages.{ts,js}",
-      "!src/**/types.{ts,js}",
-      "!src/**/typings.d.ts",
-      "!src/**/__fixtures__/**",
-      "!src/**/__stories__/**",
-      "!src/**/*.stories.*"
-    ]
   }
 }

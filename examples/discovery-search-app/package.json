@@ -13,7 +13,7 @@
     "start": "yarn setup && cross-env SKIP_PREFLIGHT_CHECK=true SASS_PATH=${PWD}/src react-scripts start",
     "lint": "yarn run g:eslint --quiet '{src,cypress}/**/*.{js,jsx,ts,tsx}' './*.{js,jsx,ts,tsx}'",
     "test:e2e": "cross-env REACT_APP_CYPRESS_MODE=true BROWSER=none CYPRESS_baseUrl=http://localhost:3000 start-server-and-test start http://localhost:3000 'cypress run'",
-    "test:unit": "cross-env SKIP_PREFLIGHT_CHECK=true react-scripts test --env=jsdom",
+    "test:unit": "vitest",
     "test:unit:ci": "yarn run test:unit --runInBand",
     "test": "yarn test:unit && yarn test:e2e",
     "test:ci": "yarn test:unit:ci && yarn test:e2e",
@@ -48,12 +48,7 @@
     "cross-env": "^7.0.3",
     "cypress": "^13.6.3",
     "react-scripts": "^5.0.1",
-    "start-server-and-test": "^2.0.3"
-  },
-  "jest": {
-    "displayName": "Search app (unit)",
-    "moduleNameMapper": {
-      "^axios$": "axios/dist/node/axios.cjs"
-    }
+    "start-server-and-test": "^2.0.3",
+    "vitest": "^1.2.2"
   }
 }

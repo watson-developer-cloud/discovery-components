@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import dts from 'vite-plugin-dts';
 import react from '@vitejs/plugin-react-swc';
 import svgr from 'vite-plugin-svgr';
@@ -37,6 +37,28 @@ export default defineConfig({
           react: 'React'
         }
       }
+    }
+  },
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    setupFiles: ['./src/setupTests.ts'],
+    name: 'Disco React Components (unit)',
+    server: {
+      deps: {
+        inline: ['react-virtualized']
+      }
+    },
+    coverage: {
+      include: ['src/**/*.{ts,tsx,js,jsx}'],
+      exclude: [
+        'src/**/messages.{ts,js}',
+        'src/**/types.{ts,js}',
+        'src/**/typings.d.ts',
+        'src/**/__fixtures__/**',
+        'src/**/__stories__/**',
+        'src/**/*.stories.*'
+      ]
     }
   }
 });
