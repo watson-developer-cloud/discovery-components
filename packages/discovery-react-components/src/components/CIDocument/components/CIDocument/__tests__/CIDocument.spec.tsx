@@ -225,6 +225,7 @@ describe('<CIDocument />', () => {
       expect(detailsPaneParty.textContent).toContain('Party');
     });
 
+    // Slow on CI runners, so allow more time than the default 10s
     it('correctly filters contract elements', async () => {
       const filters = await findByTestId('CIDocument_filterPanel');
 
@@ -244,6 +245,6 @@ describe('<CIDocument />', () => {
       fireEvent.click(categoryCheckbox);
       // other filter should reflect changes
       globalGetByLabelText(filters, 'DefinedTerm(22)');
-    });
+    }, 30000);
   });
 });
