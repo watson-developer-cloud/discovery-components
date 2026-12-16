@@ -1,5 +1,5 @@
 /**
- * Set up `jest` when run from `react-scripts`
+ * Set up `vitest`
  */
 
 // polyfill for `Promise.withResolvers()`

@@ -1,4 +1,5 @@
 import { FC } from 'react';
+import { type MockInstance } from 'vitest';
 import DiscoveryV2 from 'ibm-watson/discovery/v2';
 import { render, fireEvent, waitForDomChange, wait } from '@testing-library/react';
 import { createDummyResponsePromise, createDummyResponse } from '../testingUtils';
@@ -262,7 +263,7 @@ describe('useSearchResultsApi', () => {
 
     describe('callback', () => {
       test('calls callback method with results', async () => {
-        const callbackMock = jest.fn();
+        const callbackMock = vi.fn();
         const result = render(<TestSearchStoreComponent callback={callbackMock} />);
         const performSearchButton = result.getByTestId('performSearch');
         fireEvent.click(performSearchButton);
@@ -274,9 +275,9 @@ describe('useSearchResultsApi', () => {
 
     describe('cancellation', () => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      let consoleError: jest.SpyInstance<any, any>;
+      let consoleError: MockInstance;
       beforeAll(() => {
-        consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
+        consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
       });
 
       afterAll(() => {
@@ -284,12 +285,12 @@ describe('useSearchResultsApi', () => {
       });
 
       afterEach(() => {
-        jest.clearAllMocks();
-        jest.useRealTimers();
+        vi.clearAllMocks();
+        vi.useRealTimers();
       });
 
       test('does not attempt to set state when unmounted (to prevent memory leaks)', () => {
-        jest.useFakeTimers();
+        vi.useFakeTimers();
         const result = render(<TestSearchStoreComponent searchClient={new SlowClient()} />);
         const { unmount, getByTestId } = result;
         const performSearchButton = getByTestId('performSearch');
@@ -297,7 +298,7 @@ describe('useSearchResultsApi', () => {
         fireEvent.click(performSearchButton);
         unmount();
 
-        jest.runOnlyPendingTimers();
+        vi.runOnlyPendingTimers();
         expect(consoleError).not.toHaveBeenCalled();
       });
     });
@@ -319,15 +320,15 @@ describe('useSearchResultsApi', () => {
         }
       }
       beforeEach(() => {
-        jest.useFakeTimers();
+        vi.useFakeTimers();
       });
 
       afterEach(() => {
-        jest.useRealTimers();
+        vi.useRealTimers();
       });
 
       test('retrieves the latest request', async () => {
-        jest.useFakeTimers();
+        vi.useFakeTimers();
         const searchParameters = {
           projectId: 'foo'
         };
@@ -345,7 +346,7 @@ describe('useSearchResultsApi', () => {
         fireEvent.click(performSearchButton);
         fireEvent.click(setSearchParametersButton);
         fireEvent.click(performSearchButton);
-        jest.runAllTimers();
+        vi.runAllTimers();
         await wait(() => {
           const json: SearchResponseStore = JSON.parse(
             getByTestId('searchResponseStore').textContent || '{}'
@@ -574,7 +575,7 @@ describe('useSearchResultsApi', () => {
 
       describe('cancellation', () => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        let consoleError: jest.SpyInstance<any, any>;
+        let consoleError: MockInstance;
         class SlowAutocompleteClient extends BaseSearchClient {
           public async getAutocompletion(): Promise<any> {
             return await new Promise(resolve => {
@@ -585,7 +586,7 @@ describe('useSearchResultsApi', () => {
           }
         }
         beforeAll(() => {
-          consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
+          consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
         });
 
         afterAll(() => {
@@ -593,12 +594,12 @@ describe('useSearchResultsApi', () => {
         });
 
         afterEach(() => {
-          jest.clearAllMocks();
-          jest.useRealTimers();
+          vi.clearAllMocks();
+          vi.useRealTimers();
         });
 
         test('does not attempt to set state when unmounted (to prevent memory leaks)', () => {
-          jest.useFakeTimers();
+          vi.useFakeTimers();
           const result = render(
             <TestAutocompleteStoreComponent searchClient={new SlowAutocompleteClient()} />
           );
@@ -608,7 +609,7 @@ describe('useSearchResultsApi', () => {
           fireEvent.click(fetchAutocompletionsButton);
           unmount();
 
-          jest.runOnlyPendingTimers();
+          vi.runOnlyPendingTimers();
           expect(consoleError).not.toHaveBeenCalled();
         });
       });
@@ -630,15 +631,15 @@ describe('useSearchResultsApi', () => {
           }
         }
         beforeEach(() => {
-          jest.useFakeTimers();
+          vi.useFakeTimers();
         });
 
         afterEach(() => {
-          jest.useRealTimers();
+          vi.useRealTimers();
         });
 
         test('retrieves the latest request', async () => {
-          jest.useFakeTimers();
+          vi.useFakeTimers();
           const autocompleteParameters = {
             projectId: '',
             prefix: 'com'
@@ -655,7 +656,7 @@ describe('useSearchResultsApi', () => {
           fireEvent.click(fetchAutocompletionsButton);
           fireEvent.click(fetchAutocompletionsButton);
           fireEvent.click(fetchAutocompletionsButton, { target: { value: 'co' } });
-          jest.runAllTimers();
+          vi.runAllTimers();
           await wait(() => {
             const json: AutocompleteStore = JSON.parse(
               getByTestId('autocompleteStore').textContent || '{}'
@@ -774,7 +775,7 @@ describe('useFetchDocumentsApi', () => {
     });
 
     test('set filter with initial search parameters', async () => {
-      const checkParametersMock = jest.fn();
+      const checkParametersMock = vi.fn();
       class ParameterTrackingSearchClient extends BaseSearchClient {
         public async query(searchParams?: DiscoveryV2.QueryParams): Promise<any> {
           checkParametersMock(searchParams);
@@ -811,7 +812,7 @@ describe('useFetchDocumentsApi', () => {
 
     describe('callback', () => {
       test('calls callback method with results', async () => {
-        const callbackMock = jest.fn();
+        const callbackMock = vi.fn();
         const result = render(<TestFetchDocumentsStoreComponent callback={callbackMock} />);
         const fetchDocumentsButton = result.getByTestId('fetchDocuments');
 
@@ -824,9 +825,9 @@ describe('useFetchDocumentsApi', () => {
 
     describe('cancellation', () => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      let consoleError: jest.SpyInstance<any, any>;
+      let consoleError: MockInstance;
       beforeAll(() => {
-        consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
+        consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
       });
 
       afterAll(() => {
@@ -834,12 +835,12 @@ describe('useFetchDocumentsApi', () => {
       });
 
       afterEach(() => {
-        jest.clearAllMocks();
-        jest.useRealTimers();
+        vi.clearAllMocks();
+        vi.useRealTimers();
       });
 
       test('does not attempt to set state when unmounted (to prevent memory leaks)', () => {
-        jest.useFakeTimers();
+        vi.useFakeTimers();
         const result = render(<TestFetchDocumentsStoreComponent searchClient={new SlowClient()} />);
         const { unmount, getByTestId } = result;
         const fetchDocumentsButton = getByTestId('fetchDocuments');
@@ -847,7 +848,7 @@ describe('useFetchDocumentsApi', () => {
         fireEvent.click(fetchDocumentsButton);
         unmount();
 
-        jest.runOnlyPendingTimers();
+        vi.runOnlyPendingTimers();
         expect(consoleError).not.toHaveBeenCalled();
       });
     });
@@ -869,15 +870,15 @@ describe('useFetchDocumentsApi', () => {
         }
       }
       beforeEach(() => {
-        jest.useFakeTimers();
+        vi.useFakeTimers();
       });
 
       afterEach(() => {
-        jest.useRealTimers();
+        vi.useRealTimers();
       });
 
       test('retrieves the latest request', async () => {
-        jest.useFakeTimers();
+        vi.useFakeTimers();
         const searchParameters = {
           projectId: 'foo'
         };
@@ -892,7 +893,7 @@ describe('useFetchDocumentsApi', () => {
         fireEvent.click(fetchDocumentsButton, { target: { value: 'slow' } });
         fireEvent.click(fetchDocumentsButton, { target: { value: 'slow' } });
         fireEvent.click(fetchDocumentsButton, { target: { value: 'fast' } });
-        jest.runAllTimers();
+        vi.runAllTimers();
         await wait(() => {
           const json: FetchDocumentsResponseStore = JSON.parse(
             getByTestId('fetchDocumentsStore').textContent || '{}'
@@ -971,9 +972,9 @@ describe('useFieldsApi', () => {
 
     describe('cancellation', () => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      let consoleError: jest.SpyInstance<any, any>;
+      let consoleError: MockInstance;
       beforeAll(() => {
-        consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
+        consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
       });
 
       afterAll(() => {
@@ -981,12 +982,12 @@ describe('useFieldsApi', () => {
       });
 
       afterEach(() => {
-        jest.clearAllMocks();
-        jest.useRealTimers();
+        vi.clearAllMocks();
+        vi.useRealTimers();
       });
 
       test('does not attempt to set state when unmounted (to prevent memory leaks)', () => {
-        jest.useFakeTimers();
+        vi.useFakeTimers();
         const result = render(<TestFieldsStoreComponent searchClient={new SlowClient()} />);
         const { unmount, getByTestId } = result;
         const fetchDocumentsButton = getByTestId('fetchFields');
@@ -994,7 +995,7 @@ describe('useFieldsApi', () => {
         fireEvent.click(fetchDocumentsButton);
         unmount();
 
-        jest.runOnlyPendingTimers();
+        vi.runOnlyPendingTimers();
         expect(consoleError).not.toHaveBeenCalled();
       });
     });

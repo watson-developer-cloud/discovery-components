@@ -27,7 +27,7 @@ describe('<DetailsPane />', () => {
     onActiveLinkChange: OnActiveLinkChangeFn;
 
   beforeEach(() => {
-    onActiveLinkChange = jest.fn();
+    onActiveLinkChange = vi.fn();
     ({ getByText, getAllByText } = render(
       <DetailsPane items={dummyData} onActiveLinkChange={onActiveLinkChange} />
     ));

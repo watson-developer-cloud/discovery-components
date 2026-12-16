@@ -19,7 +19,7 @@ describe('SimpleDocument', () => {
   } as unknown as DiscoveryV2.QueryResult;
 
   beforeAll(() => {
-    window.HTMLElement.prototype.scrollIntoView = jest.fn();
+    window.HTMLElement.prototype.scrollIntoView = vi.fn();
   });
 
   it('renders a very minimal document', () => {
@@ -39,7 +39,7 @@ describe('SimpleDocument', () => {
   it('renders with array wrapped text', () => {
     let getByText: BoundFunction<GetByText> = noop;
 
-    const mock = jest.fn();
+    const mock = vi.fn();
     expect(mock).not.toHaveBeenCalled();
     act(() => {
       ({ getByText } = render(

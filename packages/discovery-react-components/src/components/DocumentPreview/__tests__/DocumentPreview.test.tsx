@@ -12,7 +12,7 @@ import 'utils/test/createRange.mock';
 import { SearchApiIFC, SearchContextIFC } from 'components/DiscoverySearch/DiscoverySearch';
 import { wrapWithContext } from 'utils/testingUtils';
 
-// PDF.js uses web streams, which aren't defined in jest/JSDOM
+// PDF.js uses web streams, which aren't defined in vitest/JSDOM
 import 'web-streams-polyfill/es2018';
 
 // Increased timeout for long-running tests
@@ -174,12 +174,12 @@ describe('DocumentPreview', () => {
         statusText: 'OK',
         headers: {}
       };
-      jest
-        .spyOn(searchClient, 'listCollections')
-        .mockImplementation(() => Promise.resolve(dummyResponse));
-      jest
-        .spyOn(searchClient, 'getComponentSettings')
-        .mockImplementation(() => Promise.resolve(dummyResponse));
+      vi.spyOn(searchClient, 'listCollections').mockImplementation(() =>
+        Promise.resolve(dummyResponse)
+      );
+      vi.spyOn(searchClient, 'getComponentSettings').mockImplementation(() =>
+        Promise.resolve(dummyResponse)
+      );
 
       const selectedResult = {
         document: omit(pdfDocument, 'extracted_metadata.text_mappings'),
@@ -223,12 +223,12 @@ describe('DocumentPreview', () => {
           statusText: 'OK',
           headers: {}
         };
-        jest
-          .spyOn(searchClient, 'listCollections')
-          .mockImplementation(() => Promise.resolve(dummyResponse));
-        jest
-          .spyOn(searchClient, 'getComponentSettings')
-          .mockImplementation(() => Promise.resolve(dummyResponse));
+        vi.spyOn(searchClient, 'listCollections').mockImplementation(() =>
+          Promise.resolve(dummyResponse)
+        );
+        vi.spyOn(searchClient, 'getComponentSettings').mockImplementation(() =>
+          Promise.resolve(dummyResponse)
+        );
 
         const selectedResult = {
           document: pdfDocument,
@@ -274,12 +274,12 @@ describe('DocumentPreview', () => {
         statusText: 'OK',
         headers: {}
       };
-      jest
-        .spyOn(searchClient, 'listCollections')
-        .mockImplementation(() => Promise.resolve(dummyResponse));
-      jest
-        .spyOn(searchClient, 'getComponentSettings')
-        .mockImplementation(() => Promise.resolve(dummyResponse));
+      vi.spyOn(searchClient, 'listCollections').mockImplementation(() =>
+        Promise.resolve(dummyResponse)
+      );
+      vi.spyOn(searchClient, 'getComponentSettings').mockImplementation(() =>
+        Promise.resolve(dummyResponse)
+      );
 
       const selectedResult = {
         document: pdfDocument,

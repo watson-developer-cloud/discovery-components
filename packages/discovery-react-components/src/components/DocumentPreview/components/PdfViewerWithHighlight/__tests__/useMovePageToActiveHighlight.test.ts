@@ -14,7 +14,7 @@ describe('useMovePageToActiveHighlight', () => {
   let setPage: any;
 
   beforeEach(() => {
-    setPage = jest.fn();
+    setPage = vi.fn();
   });
 
   function render(initialProps: HookProps = {}) {

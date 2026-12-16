@@ -1,3 +1,4 @@
+import { type Mock } from 'vitest';
 import { render, RenderResult, fireEvent, waitFor, within } from '@testing-library/react';
 import { wrapWithContext } from 'utils/testingUtils';
 import SearchFacets from 'components/SearchFacets/SearchFacets';
@@ -11,10 +12,8 @@ import { facetsQueryResponse } from 'components/SearchFacets/__fixtures__/facets
 
 interface Setup {
   context: Partial<SearchContextIFC>;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  fetchAggregationsMock: jest.Mock<any, any>;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  performSearchMock: jest.Mock<any, any>;
+  fetchAggregationsMock: Mock;
+  performSearchMock: Mock;
   searchFacetsComponent: RenderResult;
 }
 
@@ -32,8 +31,8 @@ const defaultSetupConfig: SetupConfig = {
 
 const setup = (setupConfig: Partial<SetupConfig> = {}): Setup => {
   const mergedSetupConfig = { ...defaultSetupConfig, ...setupConfig };
-  const fetchAggregationsMock = jest.fn();
-  const performSearchMock = jest.fn();
+  const fetchAggregationsMock = vi.fn();
+  const performSearchMock = vi.fn();
   const context: Partial<SearchContextIFC> = {
     globalAggregationsResponseStore: {
       ...globalAggregationsResponseStoreDefaults,

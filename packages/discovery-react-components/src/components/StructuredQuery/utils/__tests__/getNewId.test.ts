@@ -15,29 +15,31 @@ describe('getNewId', () => {
   });
 
   describe('when given multiple current rows', () => {
-    const currentRows: StructuredQuerySelection['rows'] = {
-      0: {
-        field: 'example_field_0',
-        operator: '::',
-        value: 'watson'
-      },
-      3: {
-        field: 'example_field_1',
-        operator: ':!',
-        value: 'machine'
-      },
-      1: {
-        field: 'example_field_2',
-        operator: ':',
-        value: 'learning'
-      },
-      2: {
-        field: 'example_field_1',
-        operator: ':!',
-        value: 'machine'
-      }
-    };
+    it('should return a new id that is one more than the max out of the current row ids', () => {
+      const currentRows: StructuredQuerySelection['rows'] = {
+        0: {
+          field: 'example_field_0',
+          operator: '::',
+          value: 'watson'
+        },
+        3: {
+          field: 'example_field_1',
+          operator: ':!',
+          value: 'machine'
+        },
+        1: {
+          field: 'example_field_2',
+          operator: ':',
+          value: 'learning'
+        },
+        2: {
+          field: 'example_field_1',
+          operator: ':!',
+          value: 'machine'
+        }
+      };
 
-    expect(getNewId(currentRows)).toEqual(4);
+      expect(getNewId(currentRows)).toEqual(4);
+    });
   });
 });

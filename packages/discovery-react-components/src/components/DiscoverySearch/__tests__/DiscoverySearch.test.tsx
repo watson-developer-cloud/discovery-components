@@ -248,7 +248,7 @@ describe('DiscoverySearch', () => {
       } = setup({}, tree);
       await wait(); // wait for component to finish rendering (prevent "act" warning)
 
-      const spy = jest.spyOn(searchClient, 'query');
+      const spy = vi.spyOn(searchClient, 'query');
       expect(spy).not.toHaveBeenCalled();
       fireEvent.click(getByText('Action'));
       expect(spy).toHaveBeenCalled();
@@ -271,7 +271,7 @@ describe('DiscoverySearch', () => {
       } = setup({}, tree);
       await wait(); // wait for component to finish rendering (prevent "act" warning)
 
-      const spy = jest.spyOn(searchClient, 'query');
+      const spy = vi.spyOn(searchClient, 'query');
       expect(spy).not.toHaveBeenCalled();
       fireEvent.click(getByText('Action'));
       expect(spy).toHaveBeenCalledTimes(1);
@@ -294,7 +294,7 @@ describe('DiscoverySearch', () => {
       } = setup({}, tree);
       await wait(); // wait for component to finish rendering (prevent "act" warning)
 
-      const spy = jest.spyOn(searchClient, 'query');
+      const spy = vi.spyOn(searchClient, 'query');
       expect(spy).not.toHaveBeenCalled();
       fireEvent.click(getByText('Action'));
       await wait(); // wait for component to finish rendering (prevent "act" warning)
@@ -321,7 +321,7 @@ describe('DiscoverySearch', () => {
       } = setup({ projectId: 'foo' }, tree);
       await wait(); // wait for component to finish rendering (prevent "act" warning)
 
-      const spy = jest.spyOn(searchClient, 'query');
+      const spy = vi.spyOn(searchClient, 'query');
       expect(spy).not.toHaveBeenCalled();
       fireEvent.click(getByText('Action'));
       expect(spy).toHaveBeenCalledWith({
@@ -365,7 +365,7 @@ describe('DiscoverySearch', () => {
       } = setup({}, tree);
       await wait(); // wait for component to finish rendering (prevent "act" warning)
 
-      const spy = jest.spyOn(searchClient, 'getAutocompletion');
+      const spy = vi.spyOn(searchClient, 'getAutocompletion');
       expect(spy).not.toHaveBeenCalled();
       fireEvent.click(getByText('Options'));
       fireEvent.click(getByText('Action'));
@@ -389,7 +389,7 @@ describe('DiscoverySearch', () => {
       } = setup({}, tree);
       await wait(); // wait for component to finish rendering (prevent "act" warning)
 
-      const spy = jest.spyOn(searchClient, 'listFields');
+      const spy = vi.spyOn(searchClient, 'listFields');
       expect(spy).not.toHaveBeenCalled();
       fireEvent.click(getByText('Action'));
       expect(spy).toHaveBeenCalledWith({

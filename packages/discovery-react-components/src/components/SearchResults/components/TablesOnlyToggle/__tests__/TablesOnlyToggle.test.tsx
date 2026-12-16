@@ -13,7 +13,7 @@ describe('<TablesOnlyToggle />', () => {
   let api: Partial<SearchApiIFC>;
   let searchResults: RenderResult;
   let toggle: HTMLElement;
-  const setIsResultsPaginationComponentHiddenMock = jest.fn();
+  const setIsResultsPaginationComponentHiddenMock = vi.fn();
   beforeEach(() => {
     context = {
       searchResponseStore: {

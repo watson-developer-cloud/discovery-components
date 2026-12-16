@@ -1,5 +1,5 @@
 import { render, waitFor, screen } from '@testing-library/react';
-// PDF.js uses web streams, which aren't defined in jest/JSDOM
+// PDF.js uses web streams, which aren't defined in vitest/JSDOM
 import 'web-streams-polyfill/es2018';
 import PdfViewer from '../PdfViewer';
 import { document as doc } from 'components/DocumentPreview/__fixtures__/Art Effects.pdf';

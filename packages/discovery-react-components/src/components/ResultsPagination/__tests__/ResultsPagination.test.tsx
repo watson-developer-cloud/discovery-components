@@ -8,11 +8,12 @@ import { render, fireEvent, RenderResult } from '@testing-library/react';
 import ResultsPagination, { ResultsPaginationProps } from '../ResultsPagination';
 import { wrapWithContext } from 'utils/testingUtils';
 
+import { type Mock } from 'vitest';
+
 interface Setup extends RenderResult {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  performSearchMock: jest.Mock<any, any>;
-  setSearchParametersMock: jest.Mock<any>;
-  onChangeMock: jest.Mock;
+  performSearchMock: Mock;
+  setSearchParametersMock: Mock;
+  onChangeMock: Mock;
   pageSizeSelect: HTMLElement;
   nextButton: HTMLElement;
   fullTree: React.ReactElement;
@@ -34,13 +35,13 @@ const setup = async (
     ...contextOverrides
   };
 
-  const performSearchMock = jest.fn();
-  const setSearchParametersMock = jest.fn();
+  const performSearchMock = vi.fn();
+  const setSearchParametersMock = vi.fn();
   const api: Partial<SearchApiIFC> = {
     performSearch: performSearchMock,
     setSearchParameters: setSearchParametersMock
   };
-  const onChangeMock = jest.fn();
+  const onChangeMock = vi.fn();
 
   const fullTree = wrapWithContext(
     <ResultsPagination {...propUpdates} onChange={onChangeMock} />,
@@ -64,7 +65,7 @@ const setup = async (
 };
 
 describe('ResultsPaginationComponent', () => {
-  beforeEach(jest.resetAllMocks);
+  beforeEach(vi.resetAllMocks);
 
   test('uses count from search parameter', async () => {
     const { performSearchMock, nextButton, onChangeMock } = await setup(

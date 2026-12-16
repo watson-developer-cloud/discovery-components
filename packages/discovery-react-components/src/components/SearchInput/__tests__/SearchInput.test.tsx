@@ -114,7 +114,7 @@ describe('<SearchInput />', () => {
   });
 
   describe('When spelling suggestions enabled', () => {
-    const setSearchParametersMock = jest.fn();
+    const setSearchParametersMock = vi.fn();
 
     const api: Partial<SearchApiIFC> = {
       setSearchParameters: setSearchParametersMock
@@ -139,7 +139,7 @@ describe('<SearchInput />', () => {
   describe('when we pass in the exposed onChange function', () => {
     let input: HTMLInputElement;
     let container: HTMLElement;
-    const onChangeMock = jest.fn();
+    const onChangeMock = vi.fn();
 
     beforeEach(() => {
       const searchInput: RenderResult = render(

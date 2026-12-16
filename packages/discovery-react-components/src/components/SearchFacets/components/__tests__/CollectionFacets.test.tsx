@@ -1,3 +1,4 @@
+import { type Mock } from 'vitest';
 import { screen, render, fireEvent, RenderResult } from '@testing-library/react';
 import { wrapWithContext } from 'utils/testingUtils';
 import { SearchContextIFC, SearchApiIFC } from 'components/DiscoverySearch/DiscoverySearch';
@@ -5,13 +6,12 @@ import SearchFacets from 'components/SearchFacets/SearchFacets';
 import collectionsResponse from 'components/SearchFacets/__fixtures__/collectionsResponse';
 
 interface Setup {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  performSearchMock: jest.Mock<any, any>;
+  performSearchMock: Mock;
   collectionFacetsComponent: RenderResult;
 }
 
 const setup = (collectionIds?: string[]): Setup => {
-  const performSearchMock = jest.fn();
+  const performSearchMock = vi.fn();
   const api: Partial<SearchApiIFC> = {
     performSearch: performSearchMock
   };

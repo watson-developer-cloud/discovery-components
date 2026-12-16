@@ -1,3 +1,4 @@
+import { type Mock } from 'vitest';
 import { render, fireEvent, RenderResult } from '@testing-library/react';
 import {
   searchResponseStoreDefaults,
@@ -11,8 +12,8 @@ import SearchResults, { SearchResultsProps } from 'components/SearchResults/Sear
 
 interface Setup {
   searchResults: RenderResult;
-  selectResultMock: jest.Mock;
-  onSelectResult: jest.Mock;
+  selectResultMock: Mock;
+  onSelectResult: Mock;
 }
 
 function setup(
@@ -29,7 +30,7 @@ function setup(
   },
   componentProps: Partial<SearchResultsProps> = {}
 ): Setup {
-  const api = { setSelectedResult: jest.fn() };
+  const api = { setSelectedResult: vi.fn() };
   let context: Partial<SearchContextIFC> = {
     searchResponseStore: {
       ...searchResponseStoreDefaults,
@@ -58,17 +59,17 @@ function setup(
 }
 
 describe('<Result />', () => {
-  let selectResultMock: jest.Mock;
+  let selectResultMock: Mock;
   let searchResults: RenderResult;
   let queryResults: QueryResult[] | undefined;
   let tableResults: QueryTableResult[] | undefined;
   let collectionsResults: Collection[] | undefined;
   let fetchDocumentsResponseStore: any;
   let componentProps: Partial<SearchResultsProps> = {};
-  let onSelectResult: jest.Mock;
+  let onSelectResult: Mock;
 
   beforeEach(() => {
-    browserWindow.open = jest.fn();
+    browserWindow.open = vi.fn();
   });
 
   afterEach(() => {
@@ -190,7 +191,7 @@ describe('<Result />', () => {
 
     describe('on result click', () => {
       beforeEach(() => {
-        componentProps.onSelectResult = jest.fn();
+        componentProps.onSelectResult = vi.fn();
         ({ selectResultMock, searchResults, onSelectResult } = setup(
           { queryResults },
           componentProps
@@ -399,7 +400,7 @@ describe('<Result />', () => {
         describe('on click', () => {
           beforeEach(() => {
             ({ searchResults, selectResultMock } = setup({ queryResults }, componentProps));
-            browserWindow.open = jest.fn();
+            browserWindow.open = vi.fn();
             fireEvent.click(searchResults.getByText('View document'));
           });
 

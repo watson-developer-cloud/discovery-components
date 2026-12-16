@@ -5,7 +5,7 @@ import { mockMetadata } from '../__fixtures__/metadata';
 const noop = (): void => {};
 
 describe('<MetadataPane />', () => {
-  const onActiveMetadataChange = jest.fn();
+  const onActiveMetadataChange = vi.fn();
   let getByText: BoundFunction<GetByText>;
 
   beforeEach(() => {

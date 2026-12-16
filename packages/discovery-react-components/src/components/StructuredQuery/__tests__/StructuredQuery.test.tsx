@@ -487,7 +487,7 @@ describe('<StructuredQuery />', () => {
 
   describe('On mount', () => {
     it('Calls fetch fields', () => {
-      const mockFetchFields = jest.fn();
+      const mockFetchFields = vi.fn();
       ({ structuredQuery } = setup({ apiOverrides: { fetchFields: mockFetchFields } }));
       expect(mockFetchFields).toBeCalledTimes(1);
       expect(mockFetchFields).toBeCalledWith();

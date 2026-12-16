@@ -1,3 +1,4 @@
+import { type MockInstance } from 'vitest';
 import { QueryResult } from 'ibm-watson/discovery/v2';
 import { detectPreviewType, getTextMappings, isCsvFile, isJsonFile } from '../documentData';
 import jsonDoc from '../../__fixtures__/Art Effects Koya Creative Base TSA 2008.pdf.json';
@@ -7,10 +8,10 @@ describe('documentData', () => {
     extracted_metadata: {}
   } as unknown as QueryResult;
 
-  let consoleError: jest.SpyInstance<any, any>;
+  let consoleError: MockInstance;
 
   beforeEach(() => {
-    consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
+    consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
   });
 
   afterEach(() => {
