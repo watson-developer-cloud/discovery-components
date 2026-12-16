@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [7.0.2](https://github.com/watson-developer-cloud/discovery-components/compare/v7.0.1...v7.0.2) (2026-12-16)
+
+### Bug Fixes
+
+* upgrade 'htmlparser2' to latest; use vitest for testing ([#588](https://github.com/watson-developer-cloud/discovery-components/issues/588)) ([4648b1d](https://github.com/watson-developer-cloud/discovery-components/commit/4648b1dacbe3220d0df68304ae1a32b8ca806b12))
+
+
 ## [7.0.1](https://github.com/watson-developer-cloud/discovery-components/compare/v7.0.0...v7.0.1) (2026-12-10)
 
 ### Bug Fixes

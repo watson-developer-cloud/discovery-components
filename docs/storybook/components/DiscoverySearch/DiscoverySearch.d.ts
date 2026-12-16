@@ -1,5 +1,5 @@
-import React from 'react';
-import DiscoveryV2 from 'ibm-watson/discovery/v2';
+import { default as React } from 'react';
+import { default as DiscoveryV2 } from 'ibm-watson/discovery/v2';
 import { FetchDocumentsResponseStore, SearchResponseStore, AutocompleteStore, FieldsStore, GlobalAggregationsResponseStore } from 'utils/useDataApi';
 import { DocumentProvider, SearchClient, SearchParams } from './types';
 import { QueryAggregationWithName } from 'components/SearchFacets/utils/searchFacetInterfaces';

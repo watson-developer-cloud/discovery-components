@@ -1,4 +1,4 @@
-import DiscoveryV2 from 'ibm-watson/discovery/v2';
+import { default as DiscoveryV2 } from 'ibm-watson/discovery/v2';
 export declare const StoryWrapper: (props: any) => any;
 export declare const DocumentStoryWrapper: (props: any) => any;
 export declare class DummySearchClient {

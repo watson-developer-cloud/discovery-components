@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-DuKDHXPe.js";var t=e(),n=/({[^}]+})/,r=(e,r,i=!0)=>e.split(n).map((e,n)=>{let a=e.replace(/{/g,``).replace(/}/g,``);return e===``?e:e.includes(`{`)?i?(0,t.jsx)(`div`,{children:r[a]},n):r[a]:i?(0,t.jsx)(`span`,{children:e},n):e});export{r as t};

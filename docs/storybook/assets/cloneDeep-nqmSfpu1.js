@@ -1,0 +1,1 @@
+import{n as e}from"./iframe-CaBJhGiR.js";import{t}from"./_baseClone-CtOf89O5.js";var n=e(((e,n)=>{var r=t(),i=1,a=4;n.exports=function(e){return r(e,i|a)}}));export{n as t};

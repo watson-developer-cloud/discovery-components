@@ -1,0 +1,1 @@
+import e from"react";var t=e.createContext({});function n(n){let r=e.useContext(t);return e.useMemo(()=>typeof n==`function`?n(r):{...r,...n},[r,n])}var r={};function i({components:i,children:a,disableParentContext:o}){let s;return s=o?typeof i==`function`?i({}):i||r:n(i),e.createElement(t.Provider,{value:s},a)}export{i as MDXProvider};

@@ -1,7 +1,3 @@
-/**
- * A section of a CI (HTML) document. Rendered as a row within a virtual
- * "infinite" list.
- */
 import { FC } from 'react';
 import { SectionType, Field } from 'components/CIDocument/types';
 import { FacetInfoMap, OverlapMeta } from '../../../DocumentPreview/types';

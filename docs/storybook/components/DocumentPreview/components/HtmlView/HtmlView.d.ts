@@ -20,5 +20,5 @@ interface Props extends HTMLAttributes<HTMLElement> {
     setHideToolbarControls?: (disabled: boolean) => void;
 }
 export declare const canRenderHtmlView: (document?: QueryResult) => boolean;
-export declare const HtmlView: import("react").ForwardRefExoticComponent<Props & import("react").RefAttributes<any>>;
+export declare const HtmlView: import('react').ForwardRefExoticComponent<Props & import('react').RefAttributes<any>>;
 export default HtmlView;

@@ -2,7 +2,7 @@
 declare const _default: {
     title: string;
     parameters: {
-        component: import("react").ComponentType<import("../StructuredQuery").StructuredQueryProps>;
+        component: import('react').ComponentType<import('../StructuredQuery').StructuredQueryProps>;
     };
 };
 export default _default;

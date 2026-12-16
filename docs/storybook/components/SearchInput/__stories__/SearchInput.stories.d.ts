@@ -2,7 +2,7 @@
 declare const _default: {
     title: string;
     parameters: {
-        component: import("react").ComponentType<import("../SearchInput").SearchInputProps>;
+        component: import('react').ComponentType<import('../SearchInput').SearchInputProps>;
     };
 };
 export default _default;

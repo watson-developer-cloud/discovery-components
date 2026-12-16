@@ -1,4 +1,4 @@
-import DiscoveryV2 from 'ibm-watson/discovery/v2';
+import { default as DiscoveryV2 } from 'ibm-watson/discovery/v2';
 import { QueryAggregationWithName } from '../utils/searchFacetInterfaces';
 export declare const configurationWithOneField: DiscoveryV2.QueryAggregationQueryTermAggregation[];
 export declare const configurationWithTwoFields: DiscoveryV2.QueryAggregationQueryTermAggregation[];

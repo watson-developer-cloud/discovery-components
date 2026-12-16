@@ -1,4 +1,3 @@
-/// <reference types="react" />
 import { Messages } from './messages';
 export interface StructuredQueryProps {
     /**
@@ -6,5 +5,5 @@ export interface StructuredQueryProps {
      */
     messages?: Partial<Messages>;
 }
-declare const _default: import("react").ComponentType<StructuredQueryProps>;
+declare const _default: import('react').ComponentType<StructuredQueryProps>;
 export default _default;

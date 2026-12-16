@@ -49,5 +49,5 @@ export interface ResultsPaginationAPI {
 interface ResetOptions {
     triggerOnChange?: boolean;
 }
-declare const _default: import("react").ForwardRefExoticComponent<Omit<ResultsPaginationProps, "ref"> & import("react").RefAttributes<any>>;
+declare const _default: import('react').ForwardRefExoticComponent<Omit<ResultsPaginationProps, "ref"> & import('react').RefAttributes<any>>;
 export default _default;

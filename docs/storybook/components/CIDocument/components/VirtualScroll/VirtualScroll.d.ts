@@ -8,5 +8,5 @@ interface VirtualScrollProps {
     width?: number;
     height?: number;
 }
-declare const _default: import("react").ForwardRefExoticComponent<VirtualScrollProps & import("react").RefAttributes<any>>;
+declare const _default: import('react').ForwardRefExoticComponent<VirtualScrollProps & import('react').RefAttributes<any>>;
 export default _default;

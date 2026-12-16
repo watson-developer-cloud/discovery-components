@@ -1,7 +1,3 @@
-/**
- * @class SearchInput
- */
-/// <reference types="react" />
 import { Messages } from './messages';
 export interface SearchInputProps {
     /**
@@ -49,5 +45,5 @@ export interface SearchInputProps {
      */
     [key: string]: any;
 }
-declare const _default: import("react").ComponentType<SearchInputProps>;
+declare const _default: import('react').ComponentType<SearchInputProps>;
 export default _default;

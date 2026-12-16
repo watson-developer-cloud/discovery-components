@@ -1,4 +1,4 @@
-import React from 'react';
+import { default as React } from 'react';
 import { DiscoverySearchProps } from '../DiscoverySearch';
 declare const _default: {
     title: string;

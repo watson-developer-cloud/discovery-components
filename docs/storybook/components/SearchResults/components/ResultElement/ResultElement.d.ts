@@ -1,4 +1,4 @@
-import React from 'react';
+import { default as React } from 'react';
 import { SelectedResult } from 'components/DiscoverySearch/DiscoverySearch';
 export interface ResultElementProps {
     /**

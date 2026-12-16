@@ -1,0 +1,1 @@
+import{n as e}from"./iframe-CaBJhGiR.js";var t=e(((e,t)=>{t.exports=function(e){var t=e==null?0:e.length;return t?e[t-1]:void 0}}));export{t};

@@ -1,5 +1,5 @@
-import React, { SyntheticEvent } from 'react';
-import DiscoveryV2 from 'ibm-watson/discovery/v2';
+import { default as React, SyntheticEvent } from 'react';
+import { default as DiscoveryV2 } from 'ibm-watson/discovery/v2';
 import { Messages } from './messages';
 export interface SearchFacetsProps {
     /**

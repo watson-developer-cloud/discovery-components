@@ -36,5 +36,5 @@ interface Props extends HTMLAttributes<HTMLElement> {
 interface ErrorComponentProps {
     document: QueryResult;
 }
-export declare const SimpleDocument: import("react").ForwardRefExoticComponent<Props & import("react").RefAttributes<any>>;
+export declare const SimpleDocument: import('react').ForwardRefExoticComponent<Props & import('react').RefAttributes<any>>;
 export default SimpleDocument;

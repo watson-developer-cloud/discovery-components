@@ -46,5 +46,5 @@ export interface PdfViewerProps extends PdfDisplayProps, HTMLAttributes<HTMLElem
      */
     pdfWorkerUrl?: string;
 }
-declare const PdfViewer: import("react").ForwardRefExoticComponent<PdfViewerProps & import("react").RefAttributes<any>>;
+declare const PdfViewer: import('react').ForwardRefExoticComponent<PdfViewerProps & import('react').RefAttributes<any>>;
 export default PdfViewer;

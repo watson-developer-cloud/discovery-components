@@ -1,4 +1,4 @@
-import React from 'react';
+import { default as React } from 'react';
 import { Messages } from 'components/SearchResults/messages';
 export interface TablesOnlyToggleProps {
     /**

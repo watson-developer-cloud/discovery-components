@@ -16,7 +16,7 @@ export declare class MappingSourceTextProvider {
         minLength?: number;
         searchSpan?: TextSpan;
     }): {
-        span: import("../../../../types").TextSpan;
+        span: import('../../../../types').TextSpan;
         skipText: string;
         score: number;
         approxLenAfterEnd: number;

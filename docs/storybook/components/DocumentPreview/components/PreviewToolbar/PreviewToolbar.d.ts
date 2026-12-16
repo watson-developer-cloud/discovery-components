@@ -1,4 +1,4 @@
-import React, { ComponentType } from 'react';
+import { default as React, ComponentType } from 'react';
 export declare const ZOOM_IN = "zoom-in";
 export declare const ZOOM_OUT = "zoom-out";
 export declare const ZOOM_RESET = "reset-zoom";

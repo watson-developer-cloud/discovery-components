@@ -1,5 +1,4 @@
-/// <reference types="react" />
-import DiscoveryV2 from 'ibm-watson/discovery/v2';
+import { default as DiscoveryV2 } from 'ibm-watson/discovery/v2';
 import { SearchClient } from 'components/DiscoverySearch/types';
 /**
  * default reducer shape to be extended by concrete stores

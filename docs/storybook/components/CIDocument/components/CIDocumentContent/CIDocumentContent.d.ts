@@ -1,7 +1,3 @@
-/**
- * Renders a "CI" (HTML) document using a virtual "infinite" list, for
- * performance reasons.
- */
 import { FC } from 'react';
 import { OnFieldClickFn } from '../Section/Section';
 import { Theme } from 'utils/theme';

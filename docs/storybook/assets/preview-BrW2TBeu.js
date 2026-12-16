@@ -1,0 +1,1 @@
+import{a as e,i as t}from"./dist-Bp6Ac_OH.js";var n={parameters:{docs:{container:t,page:e}}};export{n as default};

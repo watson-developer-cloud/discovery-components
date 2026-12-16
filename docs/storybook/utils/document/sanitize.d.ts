@@ -1,7 +1,4 @@
-/**
- * Shared DOMPurify rules for rendering untrusted document HTML (VULN-12995).
- */
-import DOMPurify from 'dompurify';
+import { default as DOMPurify } from 'dompurify';
 export declare const SAFE_IMG_SRC: RegExp;
 export declare const GENERATED_ID: RegExp;
 export declare const FORBID_TAGS: string[];

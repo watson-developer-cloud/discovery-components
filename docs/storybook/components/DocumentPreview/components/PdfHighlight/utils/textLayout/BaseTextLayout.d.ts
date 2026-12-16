@@ -55,7 +55,7 @@ export declare class PartialTextLayoutCell implements TextLayoutCellBase {
      */
     getNormalized(): {
         cell: TextLayoutCell<number>;
-        span: import("../../../../types").TextSpan;
+        span: import('../../../../types').TextSpan;
     };
     /**
      * @inheritdoc

@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import { default as React, FC } from 'react';
 import { TooltipAction } from './types';
 import { FacetInfoMap, OverlapMeta } from 'components/DocumentPreview/types';
 type Props = {

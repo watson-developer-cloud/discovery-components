@@ -1,4 +1,4 @@
-import React from 'react';
+import { default as React } from 'react';
 import { QueryResult } from 'ibm-watson/discovery/v2';
 import { WithErrorBoundaryProps } from 'utils/hoc/withErrorBoundary';
 import { Theme } from 'utils/theme';
@@ -31,5 +31,5 @@ export interface CIDocumentProps extends WithErrorBoundaryProps {
      */
     overrideDocHeight?: number;
 }
-declare const _default: React.ComponentClass<Omit<CIDocumentProps, "didCatch">, import("utils/hoc/withErrorBoundary").WithErrorBoundaryState>;
+declare const _default: React.ComponentClass<Omit<CIDocumentProps, "didCatch">, import('utils/hoc/withErrorBoundary').WithErrorBoundaryState>;
 export default _default;

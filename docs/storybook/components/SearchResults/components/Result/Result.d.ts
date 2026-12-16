@@ -1,5 +1,5 @@
-import React from 'react';
-import DiscoveryV2 from 'ibm-watson/discovery/v2';
+import { default as React } from 'react';
+import { default as DiscoveryV2 } from 'ibm-watson/discovery/v2';
 import { Messages } from 'components/SearchResults/messages';
 export interface ResultProps {
     /**

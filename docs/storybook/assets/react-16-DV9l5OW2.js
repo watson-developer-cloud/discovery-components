@@ -1,0 +1,1 @@
+import e from"react-dom";var t=async(t,n)=>new Promise(r=>{e.render(t,n,()=>r(null))}),n=t=>{e.unmountComponentAtNode(t)};export{n,t};
